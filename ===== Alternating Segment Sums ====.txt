@@ -1,0 +1,59 @@
+===== Alternating Segment Sums =====
+An editor has an audio clip with [b]N[/b] samples, where [b]Ai[/b] is the signed amplitude of sample [b]i[/b]. The editor splits the entire clip into nonempty sections of consecutive samples. Each section must contain between [b]L[/b] and [b]R[/b] samples, inclusive.
+The editor adds the sum of the amplitudes in the first section, subtracts the sum in the second, and continues alternating through the clip. Find the greatest possible total. At least one valid split exists.
+
+[b]Input Format:[/b]
+The first line contains three space-separated integers [b]N[/b], [b]L[/b], and [b]R[/b], giving the number of samples, the minimum section length, and the maximum section length.
+The second line contains [b]N[/b] space-separated signed integers giving the amplitudes in order.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the greatest possible total.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]L[/b] &le; [b]R[/b] &le; [b]N[/b] &le; 3000[/li][li]&minus;10[sup]9[/sup] &le; [b]Ai[/b] &le; 10[sup]9[/sup] for every 1 &le; [b]i[/b] &le; [b]N[/b][/li][li]Every total fits in a signed 64-bit integer.[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+4 1 2
+3 -5 4 2
+[b]Output:[/b]
+14
+[b]Explanation:[/b]
+The editor splits the clip into [3], [&minus;5], and [4, 2]. The section sums are 3, &minus;5, and 6. Alternating addition and subtraction gives 3 &minus; (&minus;5) + 6 = [b]14.[/b] No total can exceed the sum of the absolute amplitudes, 3 + 5 + 4 + 2 = 14.
+[b]Sample Input[/b]
+4 2 2
+-5 2 4 3
+[b]Sample Output[/b]
+-10
+
+
+===== Arcade Scoreboard =====
+An arcade has collected [b]N[/b] integer scores from one machine and [b]M[/b] from another. Each machine recorded its scores in the order they were earned. The arcade replays every score on a shared scoreboard, taking the next unused score from either list at each step.
+The scoreboard flashes if a score is strictly greater than every score shown before it in the replay. It always flashes for the first score. Find the maximum number of flashes the arcade can get.
+
+[b]Input Format:[/b]
+The first line contains two space-separated integers [b]N[/b] and [b]M[/b], the numbers of scores from the first and second machines, respectively.
+The second line contains [b]N[/b] space-separated integers, giving the scores from the first machine in their recorded order.
+The third line contains [b]M[/b] space-separated integers, giving the scores from the second machine in their recorded order.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the maximum possible number of scoreboard flashes.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b], [b]M[/b] &le; 200,000[/li][li]Each score is at least &minus;10[sup]9[/sup] and at most 10[sup]9[/sup].[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+5 5
+2 1 7 3 9
+1 4 4 7 8
+[b]Output:[/b]
+6
+[b]Explanation:[/b]
+One valid replay is [1, 2, 1, 4, 4, 7, 7, 8, 3, 9]. The scoreboard flashes at 1, 2, 4, 7, 8, and 9. Each distinct score can trigger at most one flash. The score 3 always follows 7 from the first machine, so it can never trigger a flash. The maximum is [b]6.[/b]
+[b]Sample Input[/b]
+3 2
+-4 -4 -1
+-4 -2
+[b]Sample Output[/b]
+-10
